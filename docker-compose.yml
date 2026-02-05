@@ -1,0 +1,48 @@
+x-variables: &variables
+  BROKER_URL: ${BROKER_URL}
+
+services:
+  rabbitmq:
+    image: rabbitmq:management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: secure_password
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      - rabbitmq_log:/var/log/rabbitmq
+    networks:
+      - general-sales
+  web:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    environment:
+      <<: *variables
+    ports:
+      - "8080:8080"
+    depends_on:
+      - rabbitmq
+    networks:
+      - general-sales
+  consumer:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    command: ./consumer
+    environment:
+      <<: *variables
+    depends_on:
+      - rabbitmq
+    networks:
+      - general-sales
+
+volumes:
+  rabbitmq_data:
+  rabbitmq_log:
+networks:
+  general-sales:
+    name: net
