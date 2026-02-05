@@ -23,8 +23,17 @@
 make up - запуск всех контейнеров
 make down - остановка всех контейнеров
 make restart - перезапуск
-make build - пересборка с последующим запуском
 make logs - логи
 make logs CON=название контейнера - логи конкретного контейнера
 make ps - посмотреть запущенные контейнеры
+```
+
+
+После запуска отправляем POST запрос на ручку: http://127.0.0.1:8080/api/v1/messages/message и телом {"message": "какой нибуть текст"}
+
+Например:
+```
+curl -X POST http://127.0.0.1:8080/api/v1/messages/message \
+                           -H "Content-Type: application/json" \
+                           -d '{"message":"test"}'
 ```
